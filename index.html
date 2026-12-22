@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Luxe Glow Accra | Authentic Perfumes & Skincare in Ghana</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            charcoal: '#1F1F1F',
+            gold: '#B88A44',
+            goldDark: '#9A7235',
+            softBorder: '#E8E2D9',
+            sand: '#F2ECE3'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-cream text-charcoal antialiased">
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="bg-charcoal text-cream text-[11px] sm:text-xs tracking-wide py-2.5 px-4 text-center font-medium">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <span><i class="fa-solid fa-bolt text-gold mr-1"></i>Same-Day Accra Delivery</span>
+      <span class="text-gold/60">•</span>
+      <span>100% Authentic</span>
+      <span class="text-gold/60">•</span>
+      <span>Pay with MoMo or Card</span>
+    </span>
+  </div>
+
+  <!-- 2. STICKY HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-softBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex flex-col leading-none group">
+          <span class="font-serif-luxury text-lg sm:text-2xl font-bold tracking-wider text-charcoal group-hover:text-gold transition">
+            LUXE GLOW
+          </span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.28em] text-gold font-semibold uppercase mt-0.5">
+            Accra • Ghana
+          </span>
+        </a>
+
+        <!-- Desktop Search Input -->
+        <div class="hidden md:flex flex-1 max-w-md mx-6">
+          <div class="relative w-full">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal/40 text-sm"></i>
+            <input
+              type="text"
+              id="desktopSearch"
+              oninput="handleSearch(this.value)"
+              placeholder="Search Lattafa, CeraVe, YSL, gifts..."
+              class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-softBorder rounded-full focus:outline-none focus:border-gold transition"
+            />
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Mobile Search Toggle -->
+          <button
+            onclick="toggleMobileSearch()"
+            aria-label="Toggle Search"
+            class="md:hidden w-9 h-9 rounded-full border border-softBorder bg-white flex items-center justify-center text-charcoal hover:border-gold transition"
+          >
+            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+          </button>
+
+          <!-- Vendor Admin Toggle -->
+          <button
+            onclick="openVendorAdmin()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-gold/50 bg-sand/70 hover:bg-gold hover:text-white text-charcoal text-xs font-semibold transition"
+            title="Preview 2-Second Stock & Order Manager"
+          >
+            <i class="fa-solid fa-store text-gold group-hover:text-white"></i>
+            <span class="hidden sm:inline">Vendor Admin</span>
+            <span class="sm:hidden">Admin</span>
+            <span id="adminOrderBadge" class="hidden ml-0.5 bg-charcoal text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            onclick="openCartDrawer()"
+            class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-charcoal text-cream hover:bg-gold transition text-xs sm:text-sm font-medium shadow-sm"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Bag</span>
+            <span
+              id="cartBadgeCount"
+              class="bg-gold text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar (Expandable) -->
+      <div id="mobileSearchContainer" class="hidden pb-3 md:hidden">
+        <div class="relative w-full">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-charcoal/40 text-sm"></i>
+          <input
+            type="text"
+            id="mobileSearch"
+            oninput="handleSearch(this.value)"
+            placeholder="Search perfumes, skincare, bundles..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-softBorder rounded-full focus:outline-none focus:border-gold"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1">
+        <button onclick="filterCategory('All')" data-cat="All" class="cat-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-charcoal text-cream border border-charcoal transition">
+          All
+        </button>
+        <button onclick="filterCategory('Perfumes')" data-cat="Perfumes" class="cat-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-white text-charcoal border border-softBorder hover:border-gold transition">
+          Perfumes
+        </button>
+        <button onclick="filterCategory('Skincare')" data-cat="Skincare" class="cat-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-white text-charcoal border border-softBorder hover:border-gold transition">
+          Skincare
+        </button>
+        <button onclick="filterCategory('Body Care')" data-cat="Body Care" class="cat-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-white text-charcoal border border-softBorder hover:border-gold transition">
+          Body Care
+        </button>
+        <button onclick="filterCategory('Gift Bundles')" data-cat="Gift Bundles" class="cat-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-white text-charcoal border border-softBorder hover:border-gold transition">
+          Gift Bundles
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO BANNER -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-[#F4EFE7] via-cream to-[#EFE7DA] border-b border-softBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-softBorder text-[11px] font-semibold tracking-wider uppercase text-gold">
+            <i class="fa-solid fa-sparkles"></i> Curated Beauty & Fragrance • East Legon, Accra
+          </div>
+          <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.12]">
+            Authentic Luxury,<br />
+            <span class="italic text-gold font-medium">Delivered Today.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-charcoal/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Shop 100% original perfumes, dermatologist-loved skincare, and luxe body care with clear <strong>GH₵</strong> prices, instant <strong>MoMo</strong> confirmation, and automatic Accra delivery pricing—no more waiting in DMs.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <a
+              href="#shop"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-charcoal text-cream hover:bg-gold transition text-sm font-semibold shadow-sm text-center"
+            >
+              Shop Bestsellers <i class="fa-solid fa-arrow-down ml-1.5 text-xs"></i>
+            </a>
+            <button
+              onclick="openVendorAdmin()"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white border border-softBorder hover:border-gold text-charcoal transition text-sm font-medium text-center"
+            >
+              <i class="fa-solid fa-sliders text-gold mr-1.5"></i>Try Vendor Admin Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/80 aspect-[4/3] sm:aspect-[5/4] bg-sand">
+            <img
+              src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x700/F2ECE3/1F1F1F?text=Luxe+Glow+Accra'"
+              alt="Luxury Perfume & Skincare Collection"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 flex items-center justify-between shadow-lg">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-gold">Same-Day Accra Dispatch</p>
+                <p class="text-xs sm:text-sm font-semibold text-charcoal">Order before 3 PM • Uber, Bolt & Trusted Riders</p>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-charcoal text-gold flex items-center justify-center shrink-0 ml-2">
+                <i class="fa-solid fa-motorcycle text-sm"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BADGE BAR -->
+  <section class="bg-white border-b border-softBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center sm:text-left">
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 justify-center lg:justify-start">
+          <div class="w-9 h-9 rounded-full bg-sand text-gold flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-certificate text-sm"></i>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-charcoal">100% Authentic Products</p>
+            <p class="text-[11px] text-charcoal/55">Verified originals only</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 justify-center lg:justify-start">
+          <div class="w-9 h-9 rounded-full bg-sand text-gold flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-charcoal">Auto MoMo Confirmation</p>
+            <p class="text-[11px] text-charcoal/55">No fake screenshots</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 justify-center lg:justify-start">
+          <div class="w-9 h-9 rounded-full bg-sand text-gold flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-location-dot text-sm"></i>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-charcoal">Accra Delivery-Zone Pricing</p>
+            <p class="text-[11px] text-charcoal/55">Auto-calculated fees</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 justify-center lg:justify-start">
+          <div class="w-9 h-9 rounded-full bg-sand text-gold flex items-center justify-center shrink-0">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-charcoal">Instant WhatsApp Ordering</p>
+            <p class="text-[11px] text-charcoal/55">1-tap fallback anytime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCT GRID -->
+  <main id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-1">Curated Collection</p>
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-charcoal">Bestsellers & Everyday Luxe</h2>
+      </div>
+      <p id="productCountLabel" class="text-xs sm:text-sm text-charcoal/60">Showing 8 products</p>
+    </div>
+
+    <!-- Grid Container -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-softBorder mt-4">
+      <i class="fa-solid fa-magnifying-glass text-3xl text-gold/50 mb-3"></i>
+      <h3 class="font-serif-luxury text-xl font-semibold text-charcoal">No matching products found</h3>
+      <p class="text-sm text-charcoal/60 mt-1 mb-4">Try clearing your search or switching categories.</p>
+      <button onclick="resetFilters()" class="px-5 py-2 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition">
+        Show All Products
+      </button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-cream/80 mt-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-serif-luxury text-xl font-bold text-cream tracking-wider">LUXE GLOW ACCRA</h3>
+          <p class="text-xs text-cream/60 mt-2 leading-relaxed">
+            Your trusted destination for 100% authentic perfumes, dermatologist-approved skincare, and luxury body care in Accra, Ghana.
+          </p>
+          <p class="text-xs text-gold mt-3 font-medium">
+            <i class="fa-solid fa-location-dot mr-1.5"></i>Boundary Road, East Legon, Accra
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-3">Delivery & Payments</h4>
+          <ul class="space-y-2 text-xs text-cream/70">
+            <li>• MTN MoMo, Telecel Cash, AT Money & Card</li>
+            <li>• Same-day dispatch via Trusted Riders, Uber & Bolt</li>
+            <li>• Free Pickup / Send Your Own Rider option</li>
+            <li>• Nationwide delivery outside Greater Accra</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-3">Demo Controls</h4>
+          <p class="text-xs text-cream/60 mb-3">
+            Built as a reusable, mobile-first demo store for Accra beauty vendors. Test the 2-second stock manager or checkout flow anytime.
+          </p>
+          <button onclick="openVendorAdmin()" class="px-4 py-2 rounded-full bg-gold text-white text-xs font-semibold hover:bg-goldDark transition">
+            <i class="fa-solid fa-store mr-1.5"></i>Open Vendor Admin
+          </button>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-cream/50 gap-2">
+        <p>© 2026 Luxe Glow Accra. Demo Storefront Prototype.</p>
+        <p>Powered by Option A WhatsApp + Paystack MoMo Flow</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. SLIDE-OUT SHOPPING CART & SMART CHECKOUT DRAWER -->
+  <div id="cartOverlay" onclick="closeCartDrawer()" class="fixed inset-0 bg-charcoal/50 backdrop-blur-[2px] z-50 hidden transition-opacity"></div>
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-5 py-4 bg-white border-b border-softBorder">
+      <div>
+        <h3 class="font-serif-luxury text-lg font-bold text-charcoal">Your Shopping Bag</h3>
+        <p class="text-[11px] text-charcoal/55">Fast Accra checkout • MoMo or WhatsApp</p>
+      </div>
+      <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-sand hover:bg-charcoal hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+      <!-- Empty Cart View -->
+      <div id="cartEmptyView" class="text-center py-12">
+        <div class="w-14 h-14 rounded-full bg-sand text-gold mx-auto flex items-center justify-center mb-3">
+          <i class="fa-solid fa-bag-shopping text-xl"></i>
+        </div>
+        <p class="font-serif-luxury text-lg font-semibold text-charcoal">Your bag is empty</p>
+        <p class="text-xs text-charcoal/60 mt-1 mb-4">Add authentic perfumes or skincare to get started.</p>
+        <button onclick="closeCartDrawer()" class="px-5 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition">
+          Continue Shopping
+        </button>
+      </div>
+
+      <!-- Populated Cart + Checkout Form -->
+      <div id="cartContentView" class="hidden space-y-5">
+        <div id="cartItemsList" class="space-y-3"></div>
+        <hr class="border-softBorder" />
+
+        <!-- Delivery Method Choice -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoal">1. Delivery Method</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="btnShopDelivers"
+              onclick="setDeliveryMethod('shop_delivers')"
+              class="p-3 rounded-2xl border-2 border-gold bg-white text-left transition"
+            >
+              <p class="text-xs font-bold text-charcoal"><i class="fa-solid fa-motorcycle text-gold mr-1"></i>Shop Delivers</p>
+              <p class="text-[10px] text-charcoal/60 mt-0.5">Accra zone fee</p>
+            </button>
+            <button
+              type="button"
+              id="btnOwnRider"
+              onclick="setDeliveryMethod('own_rider')"
+              class="p-3 rounded-2xl border border-softBorder bg-white/70 text-left transition hover:border-gold"
+            >
+              <p class="text-xs font-bold text-charcoal"><i class="fa-solid fa-person-walking text-gold mr-1"></i>Pickup / Own Rider</p>
+              <p class="text-[10px] text-charcoal/60 mt-0.5">Free (GH₵ 0)</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Shop Delivers Fields -->
+        <div id="shopDeliversSection" class="space-y-3 bg-white p-4 rounded-2xl border border-softBorder">
+          <div>
+            <label for="deliveryZone" class="block text-[11px] font-semibold text-charcoal mb-1">Accra Delivery Zone *</label>
+            <select
+              id="deliveryZone"
+              onchange="updateCartUI()"
+              class="w-full px-3 py-2.5 text-xs bg-cream border border-softBorder rounded-xl focus:outline-none focus:border-gold"
+            >
+              <option value="35" data-name="East Legon">East Legon — GH₵ 35</option>
+              <option value="30" data-name="Osu / Cantonments / Labone">Osu / Cantonments / Labone — GH₵ 30</option>
+              <option value="40" data-name="Spintex / Airport">Spintex / Airport — GH₵ 40</option>
+              <option value="55" data-name="Tema / Sakumono">Tema / Sakumono — GH₵ 55</option>
+              <option value="80" data-name="Outside Greater Accra">Outside Greater Accra — GH₵ 80</option>
+            </select>
+          </div>
+
+          <!-- 3-Option Location Drop -->
+          <div class="pt-1 space-y-2.5">
+            <label class="block text-[11px] font-semibold text-charcoal">2. Drop Delivery Location</label>
+            <button
+              type="button"
+              onclick="dropCurrentLocation()"
+              id="gpsBtn"
+              class="w-full py-2.5 px-3 rounded-xl bg-sand hover:bg-gold hover:text-white border border-gold/40 text-charcoal text-xs font-semibold flex items-center justify-center gap-2 transition"
+            >
+              <i class="fa-solid fa-location-crosshairs text-gold"></i>
+              <span>📍 Drop My Current Location</span>
+            </button>
+            <div id="gpsStatus" class="hidden text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between">
+              <span id="gpsStatusText"><i class="fa-solid fa-check-circle mr-1"></i>Pin captured</span>
+              <a id="gpsPreviewLink" href="#" target="_blank" class="underline font-semibold ml-2">View Map</a>
+            </div>
+
+            <div>
+              <label for="landmarkInput" class="block text-[11px] text-charcoal/70 mb-1">Nearest Landmark / Area <span class="text-red-500">*</span></label>
+              <input
+                type="text"
+                id="landmarkInput"
+                placeholder="e.g., Opposite A&C Mall, white gate"
+                class="w-full px-3 py-2 text-xs bg-cream border border-softBorder rounded-xl focus:outline-none focus:border-gold"
+              />
+            </div>
+            <div>
+              <label for="ghanaPostInput" class="block text-[11px] text-charcoal/70 mb-1">GhanaPost GPS Code (Optional)</label>
+              <input
+                type="text"
+                id="ghanaPostInput"
+                placeholder="e.g., GA-183-8164"
+                class="w-full px-3 py-2 text-xs bg-cream border border-softBorder rounded-xl focus:outline-none focus:border-gold uppercase"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Own Rider / Pickup Info -->
+        <div id="ownRiderSection" class="hidden bg-white p-4 rounded-2xl border border-softBorder space-y-2">
+          <p class="text-xs font-semibold text-charcoal"><i class="fa-solid fa-store text-gold mr-1.5"></i>Luxe Glow Accra Pickup Point</p>
+          <p class="text-xs text-charcoal/70">Boundary Road, East Legon (Near A&C Mall). Mon–Sat, 9 AM – 7 PM.</p>
+          <a
+            href="https://maps.google.com/?q=5.6361,-0.1558"
+            target="_blank"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:underline"
+          >
+            <i class="fa-solid fa-map-pin"></i> Open Shop Pin on Google Maps
+          </a>
+          <p class="text-[11px] text-charcoal/55 pt-1">You only pay for your products now. After checkout, send your own Uber/Bolt rider with your Order #.</p>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="bg-white p-4 rounded-2xl border border-softBorder space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoal">3. Your Contact Details</label>
+          <div>
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Your Full Name *"
+              class="w-full px-3 py-2 text-xs bg-cream border border-softBorder rounded-xl focus:outline-none focus:border-gold"
+            />
+          </div>
+          <div>
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="Phone / WhatsApp Number (e.g., 024 XXX XXXX) *"
+              class="w-full px-3 py-2 text-xs bg-cream border border-softBorder rounded-xl focus:outline-none focus:border-gold"
+            />
+          </div>
+        </div>
+
+        <!-- Totals Summary -->
+        <div class="bg-sand/70 p-4 rounded-2xl space-y-1.5 text-xs">
+          <div class="flex justify-between text-charcoal/75">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">GH₵ 0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/75">
+            <span>Delivery Fee</span>
+            <span id="cartDeliveryFee">GH₵ 35</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-charcoal pt-2 border-t border-softBorder">
+            <span>Total</span>
+            <span id="cartTotal">GH₵ 0</span>
+          </div>
+        </div>
+
+        <!-- Payment Options (Primary + Fallback) -->
+        <div class="space-y-2.5 pb-4">
+          <button
+            onclick="initiateCheckout('paystack')"
+            class="w-full py-3.5 px-4 rounded-full bg-charcoal text-cream hover:bg-gold transition text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-md"
+          >
+            <i class="fa-solid fa-lock text-gold"></i>
+            Pay with MoMo / Card (Paystack Demo)
+          </button>
+
+          <button
+            onclick="initiateCheckout('whatsapp')"
+            class="w-full py-3 px-4 rounded-full bg-white border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition text-xs font-semibold flex items-center justify-center gap-2"
+          >
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            Order via WhatsApp (Pay on Confirmation)
+          </button>
+          <p class="text-[10px] text-center text-charcoal/50">
+            Instant auto-confirmation prevents fake screenshots. Use WhatsApp fallback if MoMo network is down.
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PAYSTACK MOMO / CARD DEMO MODAL -->
+  <div id="paystackModal" class="fixed inset-0 bg-charcoal/65 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-softBorder">
+      <div class="bg-[#0BA4DB] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest opacity-85 font-semibold">Paystack Checkout Demo</p>
+          <p class="text-sm font-bold">Luxe Glow Accra</p>
+        </div>
+        <button onclick="closePaystackModal()" class="text-white/80 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="text-center pb-2 border-b border-softBorder">
+          <p class="text-xs text-charcoal/60">Amount to Pay</p>
+          <p id="paystackAmountDisplay" class="text-2xl font-bold text-charcoal mt-0.5">GH₵ 0</p>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-[11px] font-semibold text-charcoal/70 uppercase">Select Payment Channel</label>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" onclick="selectPayChannel('MTN MoMo', this)" class="pay-channel py-2.5 px-2 rounded-xl border-2 border-[#0BA4DB] bg-[#0BA4DB]/5 font-semibold text-charcoal">
+              MTN MoMo
+            </button>
+            <button type="button" onclick="selectPayChannel('Telecel Cash', this)" class="pay-channel py-2.5 px-2 rounded-xl border border-softBorder font-medium text-charcoal/80">
+              Telecel Cash
+            </button>
+            <button type="button" onclick="selectPayChannel('AT Money', this)" class="pay-channel py-2.5 px-2 rounded-xl border border-softBorder font-medium text-charcoal/80">
+              AT Money
+            </button>
+            <button type="button" onclick="selectPayChannel('Visa / Mastercard', this)" class="pay-channel py-2.5 px-2 rounded-xl border border-softBorder font-medium text-charcoal/80">
+              Card
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-charcoal/70 mb-1">Mobile Money Number</label>
+          <input
+            type="tel"
+            id="paystackPhoneInput"
+            placeholder="024 123 4567"
+            class="w-full px-3 py-2.5 text-sm border border-softBorder rounded-xl focus:outline-none focus:border-[#0BA4DB]"
+          />
+        </div>
+
+        <button
+          id="paystackConfirmBtn"
+          onclick="confirmPaystackPayment()"
+          class="w-full py-3 rounded-xl bg-[#0BA4DB] hover:bg-[#098ec0] text-white text-sm font-bold transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-shield-check"></i> Confirm Test Payment
+        </button>
+
+        <p class="text-[10px] text-center text-charcoal/50">
+          <i class="fa-solid fa-lock mr-1"></i>Simulated Paystack prompt — no real money is charged.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ORDER CONFIRMATION & 3-WAY RIDER DISPATCH MODAL -->
+  <div id="orderConfirmModal" class="fixed inset-0 bg-charcoal/65 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-softBorder my-auto">
+      <div class="bg-charcoal text-cream px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">Order Confirmation</p>
+          <h3 id="confirmOrderId" class="font-serif-luxury text-xl font-bold">Order #LG-1042</h3>
+        </div>
+        <button onclick="closeOrderConfirmModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto" id="orderConfirmContent"></div>
+    </div>
+  </div>
+
+  <!-- 7. VENDOR ADMIN DRAWER (2-Second Stock & Orders) -->
+  <div id="adminOverlay" onclick="closeVendorAdmin()" class="fixed inset-0 bg-charcoal/50 backdrop-blur-[2px] z-50 hidden"></div>
+  <aside
+    id="adminDrawer"
+    class="fixed top-0 left-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="flex items-center justify-between px-5 py-4 bg-charcoal text-cream">
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-gold font-semibold">Shop Owner Preview</p>
+        <h3 class="font-serif-luxury text-lg font-bold">Vendor Admin Manager</h3>
+      </div>
+      <button onclick="closeVendorAdmin()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="flex border-b border-softBorder bg-white">
+      <button
+        id="tabStockBtn"
+        onclick="switchAdminTab('stock')"
+        class="flex-1 py-3 text-xs font-bold border-b-2 border-gold text-charcoal"
+      >
+        <i class="fa-solid fa-boxes-stacked mr-1 text-gold"></i>Quick Stock Toggle
+      </button>
+      <button
+        id="tabOrdersBtn"
+        onclick="switchAdminTab('orders')"
+        class="flex-1 py-3 text-xs font-semibold border-b-2 border-transparent text-charcoal/60 hover:text-charcoal"
+      >
+        <i class="fa-solid fa-receipt mr-1"></i>Session Orders (<span id="adminOrderCount">0</span>)
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-3">
+      <div id="adminStockTab" class="space-y-2.5">
+        <p class="text-[11px] text-charcoal/60 pb-1">
+          Tap any toggle to mark an item <strong>Sold Out</strong> or <strong>In Stock</strong> on the live storefront in 2 seconds.
+        </p>
+        <div id="adminStockList" class="space-y-2.5"></div>
+      </div>
+
+      <div id="adminOrdersTab" class="hidden space-y-3">
+        <div id="adminOrdersList" class="space-y-3"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-charcoal text-cream px-4 py-2.5 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-3"
+  >
+    <i id="toastIcon" class="fa-solid fa-check-circle text-gold"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <!-- External JavaScript --><!-- Official Paystack Checkout Script -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <!-- External JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+body {
+  background-color: #FAF8F5;
+  color: #1F1F1F;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-serif-luxury {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom subtle scrollbar for drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6CBB8;
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  /* Mobile Optimizations */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevents iOS Safari from auto-zooming when tapping inputs */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Better spacing for touch screens */
+@media (max-width: 640px) {
+  #productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  #productGrid .p-4 {
+    padding: 10px !important;
+  }
+
+  #productGrid h3 {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+
+  #productGrid .text-lg {
+    font-size: 15px !important;
+  }
+
+  /* Make buttons stack cleanly on narrow 2-column mobile cards */
+  #productGrid .grid-cols-12 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  #productGrid .col-span-8 {
+    grid-column: span 2 / span 2 !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  #productGrid .col-span-2 {
+    grid-column: span 1 / span 1 !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  /* Full-height drawers respect mobile browser address bars */
+  #cartDrawer, #adminDrawer {
+    height: 100dvh !important;
+  }
+}
+}
